@@ -4,7 +4,7 @@ import { readContents, writeContents } from './manipulacao/storage.js'
 const app = express()
 const porta = 1590
 
-app.use(express.json())
+app.use(express.json({ limit: '5mb'}))
 app.use(express.static('src'))
 
 app.get('/api/conteudo', async (req, res) => {

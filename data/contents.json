@@ -28,7 +28,14 @@
     "seasons": 4,
     "episodes": 34,
     "image": "https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",
-    "evaluations": [],
+    "evaluations": [
+      {
+        "id": 1,
+        "score": 9,
+        "comment": "dale",
+        "createdAt": "2026-11-29T21:21:34.228Z"
+      }
+    ],
     "createdAt": "2026-11-21T10:00:00.000Z"
   },
   {
@@ -55,5 +62,37 @@
     "evaluations": [],
     "createdAt": "2026-11-29T03:18:27.954Z",
     "duration": 166
+  },
+  {
+    "id": 5,
+    "type": "movie",
+    "title": "A Lista de Schindler",
+    "description": "Na Polônia ocupada pelos nazistas durante a Segunda Guerra Mundial, o industrial Oskar Schindler passa a se preocupar com seus trabalhadores judeus após testemunhar a perseguição sistemática contra eles e arrisca tudo para salvar mais de mil vidas.",
+    "genre": "Drama",
+    "releaseYear": 1993,
+    "image": "https://image.tmdb.org/t/p/w500/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
+    "evaluations": [],
+    "createdAt": "2026-11-29T21:26:11.601Z",
+    "duration": 195
+  },
+  {
+    "id": 6,
+    "type": "series",
+    "title": "Sherlock",
+    "description": "Em uma versão moderna de Londres, o brilhante e excêntrico detetive consultor Sherlock Holmes se une ao médico militar John Watson para desvendar crimes complexos e enfrentar mentes igualmente geniais.",
+    "genre": "Suspense",
+    "releaseYear": 2010,
+    "image": "https://image.tmdb.org/t/p/w500/7WTsnHkbA0FaG6R9twfFde0I9hl.jpg",
+    "evaluations": [
+      {
+        "id": 1,
+        "score": 10,
+        "comment": "serie foda em",
+        "createdAt": "2026-11-29T21:34:56.213Z"
+      }
+    ],
+    "createdAt": "2026-11-29T21:33:43.343Z",
+    "seasons": 4,
+    "episodes": 13
   }
 ]
