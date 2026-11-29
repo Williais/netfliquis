@@ -1,11 +1,264 @@
 <!DOCTYPE html>
-<html lang="pr-BR">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Netfliquis</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NETFLIQUIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
-    
+  <header id="barra-navegacao" class="navbar">
+    <div class="navbar-esquerda">
+      <button type="button" id="btn-logo" class="logo">NETFLIQUIS</button>
+      <nav class="menu-navegacao" aria-label="Navegação principal">
+        <button type="button" class="nav-link ativo" data-tela="inicio">Início</button>
+        <button type="button" class="nav-link" data-tela="filmes">Filmes</button>
+        <button type="button" class="nav-link" data-tela="series">Séries</button>
+        <button type="button" class="nav-link" data-tela="catalogo">Meu Catálogo</button>
+      </nav>
+    </div>
+
+    <div class="navbar-direita">
+      <div class="campo-busca-nav">
+        <svg class="icone-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input type="search" id="busca-global" placeholder="Buscar títulos, gêneros..." autocomplete="off" />
+      </div>
+      <button type="button" id="btn-adicionar" class="btn-primario">+ Adicionar conteúdo</button>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section id="tela-inicio" class="tela">
+      <div id="hero" class="hero">
+        <div id="hero-fundo" class="hero-fundo"></div>
+        <div class="hero-gradiente"></div>
+        <div class="hero-conteudo">
+          <div class="hero-meta">
+            <span id="hero-tipo" class="badge-tipo"></span>
+            <span id="hero-genero"></span>
+            <span id="hero-ano"></span>
+            <span id="hero-nota" class="nota-estrela"></span>
+          </div>
+          <h1 id="hero-titulo" class="hero-titulo"></h1>
+          <p id="hero-descricao" class="hero-descricao"></p>
+          <div class="hero-acoes">
+            <button type="button" id="btn-hero-detalhes" class="btn-primario">Ver detalhes</button>
+            <button type="button" id="btn-hero-explorar" class="btn-secundario">Explorar catálogo</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="catalogo-fileiras" class="catalogo-fileiras"></div>
+    </section>
+
+    <section id="tela-listagem" class="tela oculta">
+      <div class="cabecalho-listagem">
+        <div>
+          <h1 id="listagem-titulo" class="titulo-secao"></h1>
+          <p id="listagem-contador" class="contador-secao"></p>
+        </div>
+      </div>
+
+      <div class="barra-filtros">
+        <input type="search" id="filtro-busca" class="input-padrao" placeholder="Pesquisar por título..." autocomplete="off" />
+        <select id="filtro-genero" class="select-padrao">
+          <option value="">Todos os gêneros</option>
+        </select>
+        <select id="filtro-ano" class="select-padrao">
+          <option value="">Todos os anos</option>
+        </select>
+        <select id="filtro-ordenacao" class="select-padrao">
+          <option value="recentes">Mais recentes</option>
+          <option value="nome">Nome (A-Z)</option>
+          <option value="ano">Ano de lançamento</option>
+          <option value="avaliacao">Melhor avaliação</option>
+        </select>
+      </div>
+
+      <div id="grade-conteudos" class="grade-conteudos"></div>
+
+      <div id="estado-vazio" class="estado-vazio oculta">
+        <h3>Nenhum conteúdo encontrado</h3>
+        <p>Tente ajustar os filtros ou adicione um novo filme ou série ao catálogo.</p>
+      </div>
+    </section>
+
+    <section id="tela-detalhes" class="tela oculta">
+      <div class="detalhes-hero">
+        <div id="detalhes-fundo" class="detalhes-fundo"></div>
+        <div class="detalhes-gradiente"></div>
+
+        <div class="detalhes-container">
+          <button type="button" id="btn-voltar" class="btn-voltar">← Voltar</button>
+
+          <div class="detalhes-layout">
+            <img id="detalhes-poster" class="detalhes-poster" src="" alt="" />
+
+            <div class="detalhes-info">
+              <div class="detalhes-meta">
+                <span id="detalhes-tipo" class="badge-tipo"></span>
+                <span id="detalhes-ano"></span>
+                <span id="detalhes-genero"></span>
+                <span id="detalhes-especifico"></span>
+                <span id="detalhes-nota" class="nota-estrela"></span>
+              </div>
+
+              <h1 id="detalhes-titulo" class="detalhes-titulo"></h1>
+              <p id="detalhes-descricao" class="detalhes-descricao"></p>
+
+              <div class="detalhes-acoes">
+                <button type="button" id="btn-ir-avaliar" class="btn-primario">Avaliar conteúdo</button>
+                <button type="button" id="btn-editar-conteudo" class="btn-secundario">Editar conteúdo</button>
+                <button type="button" id="btn-excluir-conteudo" class="btn-perigo">Excluir conteúdo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="secao-avaliacoes" class="secao-avaliacoes">
+        <h2 class="subtitulo-secao">Avaliações e comentários</h2>
+
+        <div class="avaliacoes-grid">
+          <div class="resumo-avaliacoes">
+            <div class="nota-geral-bloco">
+              <span id="avaliacao-media" class="nota-grande">0.0</span>
+              <span id="avaliacao-total" class="total-avaliacoes">0 avaliações</span>
+            </div>
+            <div id="distribuicao-notas" class="distribuicao-notas"></div>
+          </div>
+
+          <form id="form-avaliacao" class="form-avaliacao">
+            <h3>Deixe sua avaliação</h3>
+            <div class="grupo-campo">
+              <label>Nota (1 a 10)</label>
+              <div id="seletor-notas" class="seletor-notas"></div>
+              <input type="hidden" id="input-nota" value="" />
+            </div>
+            <div class="grupo-campo">
+              <label for="input-comentario">Comentário</label>
+              <textarea id="input-comentario" class="textarea-padrao" rows="3" placeholder="O que você achou deste título?" required></textarea>
+            </div>
+            <button type="submit" class="btn-primario">Publicar avaliação</button>
+          </form>
+        </div>
+
+        <div id="lista-comentarios" class="lista-comentarios"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-formulario" class="modal-overlay oculta" role="dialog" aria-modal="true">
+    <div class="modal-caixa">
+      <div class="modal-cabecalho">
+        <h2 id="modal-titulo">Cadastrar conteúdo</h2>
+        <button type="button" id="btn-fechar-modal" class="btn-icone" aria-label="Fechar">✕</button>
+      </div>
+
+      <form id="form-conteudo" class="form-conteudo" novalidate>
+        <input type="hidden" id="campo-id" />
+
+        <div class="form-colunas">
+          <div class="form-campos">
+            <div class="linha-dupla">
+              <div class="grupo-campo">
+                <label for="campo-tipo">Tipo</label>
+                <select id="campo-tipo" class="select-padrao" required>
+                  <option value="movie">Filme</option>
+                  <option value="series">Série</option>
+                </select>
+              </div>
+              <div class="grupo-campo">
+                <label for="campo-ano">Ano de lançamento</label>
+                <input type="number" id="campo-ano" class="input-padrao" min="1900" max="2100" required />
+              </div>
+            </div>
+
+            <div class="grupo-campo">
+              <label for="campo-titulo">Título</label>
+              <input type="text" id="campo-titulo" class="input-padrao" required />
+            </div>
+
+            <div class="grupo-campo">
+              <label for="campo-genero">Gênero</label>
+              <input type="text" id="campo-genero" class="input-padrao" placeholder="Ex: Ficção científica, Suspense, Drama" required />
+            </div>
+
+            <div id="campos-filme" class="grupo-campo">
+              <label for="campo-duracao">Duração (minutos)</label>
+              <input type="number" id="campo-duracao" class="input-padrao" min="1" />
+            </div>
+
+            <div id="campos-serie" class="linha-dupla oculta">
+              <div class="grupo-campo">
+                <label for="campo-temporadas">Temporadas</label>
+                <input type="number" id="campo-temporadas" class="input-padrao" min="1" />
+              </div>
+              <div class="grupo-campo">
+                <label for="campo-episodios">Episódios</label>
+                <input type="number" id="campo-episodios" class="input-padrao" min="1" />
+              </div>
+            </div>
+
+            <div class="grupo-campo">
+              <label for="campo-imagem-url">URL da imagem de capa</label>
+              <input type="url" id="campo-imagem-url" class="input-padrao" placeholder="https://..." />
+            </div>
+
+            <div class="grupo-campo">
+              <label for="campo-imagem-arquivo">Ou selecione uma imagem do computador</label>
+              <input type="file" id="campo-imagem-arquivo" class="input-arquivo" accept="image/*" />
+            </div>
+
+            <div class="grupo-campo">
+              <label for="campo-descricao">Descrição</label>
+              <textarea id="campo-descricao" class="textarea-padrao" rows="3" required></textarea>
+            </div>
+          </div>
+
+          <div class="preview-capa-bloco">
+            <span class="preview-rotulo">Pré-visualização</span>
+            <div class="preview-moldura">
+              <img id="preview-imagem" class="oculta" src="" alt="Pré-visualização da capa" />
+              <span id="preview-placeholder">Sem imagem</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="form-erro" class="mensagem-erro oculta"></p>
+
+        <div class="modal-rodape">
+          <button type="button" id="btn-cancelar-modal" class="btn-secundario">Cancelar</button>
+          <button type="submit" id="btn-salvar-conteudo" class="btn-primario">Cadastrar conteúdo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-exclusao" class="modal-overlay oculta" role="dialog" aria-modal="true">
+    <div class="modal-caixa modal-pequeno">
+      <div class="modal-cabecalho">
+        <h2>Excluir conteúdo</h2>
+        <button type="button" id="btn-fechar-exclusao" class="btn-icone" aria-label="Fechar">✕</button>
+      </div>
+      <p id="texto-confirmacao-exclusao" class="texto-confirmacao">
+        Tem certeza que deseja excluir este conteúdo? Essa ação não poderá ser desfeita.
+      </p>
+      <div class="modal-rodape">
+        <button type="button" id="btn-cancelar-exclusao" class="btn-secundario">Cancelar</button>
+        <button type="button" id="btn-confirmar-exclusao" class="btn-perigo">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
