@@ -1,0 +1,59 @@
+[
+  {
+    "id": 1,
+    "type": "movie",
+    "title": "Interestelar",
+    "description": "Uma equipe de exploradores viaja pelo espaço em busca de um novo lar para a humanidade.",
+    "genre": "Ficção científica",
+    "releaseYear": 2014,
+    "duration": 169,
+    "image": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    "evaluations": [
+      {
+        "id": 1,
+        "score": 10,
+        "comment": "Um dos melhores filmes que já assisti!",
+        "createdAt": "2026-11-20T15:00:00.000Z"
+      }
+    ],
+    "createdAt": "2026-11-20T14:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "type": "series",
+    "title": "Stranger Things",
+    "description": "Um grupo de amigos enfrenta acontecimentos sobrenaturais em sua cidade.",
+    "genre": "Suspense",
+    "releaseYear": 2016,
+    "seasons": 4,
+    "episodes": 34,
+    "image": "https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",
+    "evaluations": [],
+    "createdAt": "2026-11-21T10:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "type": "series",
+    "title": "Dark",
+    "description": "O desaparecimento de crianças em uma cidade alemã expõe segredos e conexões entre quatro famílias ao longo de diferentes gerações.",
+    "genre": "Suspense",
+    "releaseYear": 2017,
+    "image": "https://image.tmdb.org/t/p/w500/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg",
+    "evaluations": [],
+    "createdAt": "2026-11-29T03:17:54.637Z",
+    "seasons": 3,
+    "episodes": 26
+  },
+  {
+    "id": 4,
+    "type": "movie",
+    "title": "Duna: Parte Dois",
+    "description": "Paul Atreides se une a Chani e aos Fremen em uma jornada de vingança contra os conspiradores que destruíram sua família.",
+    "genre": "Ficção científica",
+    "releaseYear": 2024,
+    "image": "https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg",
+    "evaluations": [],
+    "createdAt": "2026-11-29T03:18:27.954Z",
+    "duration": 166
+  }
+]

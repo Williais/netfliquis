@@ -17,6 +17,6 @@ export async function readContents() {
 }
 
 export async function writeContents(contents) {
-  const cleanData = contents.map(({ rating, ...rest }) => rest);
-  await writeFile(DATA_PATH, JSON.stringify(cleanData, null, 2), 'utf-8');
+  const dadoTratado = contents.map(({ rating, ...rest }) => rest);
+  await writeFile(DATA_PATH, JSON.stringify(dadoTratado, null, 2), 'utf-8');
 }
